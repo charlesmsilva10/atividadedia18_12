@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico &amp; Sobre (Mobile) — LabAlgoritmos SENAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'senai-blue': '#004B87',
+        'senai-orange': '#F26522',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#003461',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#004B87',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EAF1FF',
+        'light-on-primary-tint': '#00315C',
+        'light-secondary': '#A63B00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#5A1C00',
+        'light-tertiary': '#572500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-on-surface-variant': '#424750',
+        'light-outline': '#727781',
+        'light-outline-variant': '#C2C6D1',
+        'light-code-surface': '#171C24',
+        'light-on-code-surface': '#ECF1FC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'result-reveal': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'result-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'result-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Faixa Institucional Superior -->
+    <div class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs flex items-center justify-between">
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">SENAI Tocantins</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Lab de Programação</span>
+    </div>
+
+    <!-- Cabeçalho Mobile -->
+    <header class="bg-light-primary-container text-light-on-primary-container border-b border-light-primary">
+      <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <a href="../pagina-inicial-mobile/PaginaInicialMobile.html" class="flex items-center gap-gutter-sm rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary-container">
+          <div class="w-9 h-9 rounded bg-senai-orange text-light-on-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-primary-container" data-design-text-token="title-md">LabAlgoritmos</span>
+            <span class="font-body text-body-sm text-light-primary-tint" data-design-text-token="body-sm">SENAI</span>
+          </div>
+        </a>
+        <button id="menu-toggle" type="button" data-component-id="button-menu-toggle" data-component-type="button" data-component-variant="icon" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-nav" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded border border-light-primary text-light-on-primary-container p-gutter-xs hover:bg-light-primary transition-colors duration-state-change">
+          <span id="menu-toggle-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobile-nav" hidden aria-label="Navegação principal" class="px-gutter-md pb-gutter-md flex flex-col gap-gutter-xs border-t border-light-primary pt-gutter-sm">
+        <a href="../pagina-inicial-mobile/PaginaInicialMobile.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Início</a>
+        <a href="../fibonacci-mobile/FibonacciMobile.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Fibonacci</a>
+        <a href="../numeros-primos-mobile/NumerosPrimosMobile.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Números Primos</a>
+        <a href="../bubble-sort-mobile/BubbleSortMobile.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Bubble Sort</a>
+        <a href="../historico-sobre-mobile/HistoricoESobreMobile.html" aria-current="page" class="min-h-[44px] flex items-center rounded bg-light-surface-container-lowest text-light-primary px-gutter-md py-gutter-xs font-label text-label-lg">Histórico &amp; Sobre</a>
+      </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Seção 1: Histórico com LocalStorage -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-display-lg-mobile text-light-primary" data-design-text-token="display-lg-mobile">
+            Histórico de Execuções
+          </h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Últimas execuções armazenadas na chave <code class="font-code text-code-md text-light-primary">algoritmos_historico</code> (limite de 20 registros).
+          </p>
+        </div>
+
+        <button id="clear-history-btn" type="button" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-sm rounded border border-light-error bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-light-error hover:text-light-on-error focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-error">
+          <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+          <span data-design-text-token="label-lg">Limpar histórico</span>
+        </button>
+
+        <div id="history-cards" class="flex flex-col gap-gutter-sm" aria-live="polite">
+          <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg text-center flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">history</span>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Nenhuma execução registrada no momento.</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Execute um algoritmo nos laboratórios para acompanhar o histórico aqui.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 2: Sobre a Dupla e o Projeto -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary" aria-hidden="true">school</span>
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Sobre a Dupla e o Projeto</h2>
+        </header>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          O objetivo do projeto é ensinar algoritmos clássicos por meio de execução interativa, demonstração visual, explicações passo a passo e consulta ao histórico de execuções.
+        </p>
+        <dl class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-surface-container">
+          <div>
+            <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Integrantes</dt>
+            <dd class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Lucas Ferreira e Mariana Costa</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Curso e Turma</dt>
+            <dd class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Técnico em Desenvolvimento de Sistemas — TDS-2026</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Instituição</dt>
+            <dd class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">SENAI Tocantins — Palmas</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tecnologias</dt>
+            <dd class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">HTML5, Tailwind CSS, JavaScript ES6+ e LocalStorage</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Seção 3: Ficha de Testes Manuais -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary" aria-hidden="true">fact_check</span>
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ficha de Testes Manuais</h2>
+        </header>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Fibonacci</span>
+              <span data-test-status="fib-10" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-light-primary-tint text-light-on-primary-tint px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0">A validar</span>
+            </div>
+            <div class="font-code text-code-md text-light-on-surface-variant break-words">fibonacci(10) = <span class="text-light-on-surface">55</span></div>
+            <div class="font-body text-body-sm text-light-on-surface-variant">Obtido: <span data-test-obtained="fib-10" class="font-code text-code-md text-light-on-surface tabular-nums">—</span></div>
+          </div>
+
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Números Primos</span>
+              <span data-test-status="prime-24" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-light-primary-tint text-light-on-primary-tint px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0">A validar</span>
+            </div>
+            <div class="font-code text-code-md text-light-on-surface-variant break-words">ehPrimo(24) = <span class="text-light-on-surface">false</span></div>
+            <div class="font-body text-body-sm text-light-on-surface-variant">Obtido: <span data-test-obtained="prime-24" class="font-code text-code-md text-light-on-surface tabular-nums">—</span></div>
+          </div>
+
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Bubble Sort</span>
+              <span data-test-status="bs-97531" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-light-primary-tint text-light-on-primary-tint px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0">A validar</span>
+            </div>
+            <div class="font-code text-code-md text-light-on-surface-variant break-words">bubbleSort([9, 7, 5, 3, 1]) = <span class="text-light-on-surface">[1, 3, 5, 7, 9]</span></div>
+            <div class="font-body text-body-sm text-light-on-surface-variant">Obtido: <span data-test-obtained="bs-97531" class="font-code text-code-md text-light-on-surface tabular-nums break-words">—</span></div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-md mt-auto">
+      <p class="font-body text-body-sm text-light-on-primary text-center" data-design-text-token="body-sm">
+        LabAlgoritmos SENAI • Palmas - TO
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('menu-toggle');
+      const btnIcon = document.getElementById('menu-toggle-icon');
+      const nav = document.getElementById('mobile-nav');
+
+      function setMenuOpen(open) {
+        nav.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+        if (btnIcon) {
+          btnIcon.textContent = open ? 'close' : 'menu';
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        setMenuOpen(nav.hidden);
+      });
+
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !nav.hidden) {
+          setMenuOpen(false);
+          btn.focus();
+        }
+      });
+
+      const STORAGE_KEY = 'algoritmos_historico';
+      const cardsContainer = document.getElementById('history-cards');
+      const clearBtn = document.getElementById('clear-history-btn');
+
+      function safeText(value) {
+        if (value === null || value === undefined) return '—';
+        if (typeof value === 'number' && Number.isNaN(value)) return '—';
+        const str = String(value).trim();
+        return str === '' || str === 'undefined' || str === 'NaN' ? '—' : str;
+      }
+
+      function readHistorySafely() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(function (item) {
+            return item && typeof item === 'object' && !Array.isArray(item);
+          }).slice(0, 20);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function renderEmptyState() {
+        cardsContainer.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg text-center flex flex-col items-center gap-gutter-xs';
+
+        const icon = document.createElement('span');
+        icon.className = 'material-symbols-outlined text-light-on-surface-variant';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = 'history';
+
+        const title = document.createElement('p');
+        title.className = 'font-body text-body-md text-light-on-surface';
+        title.textContent = 'Nenhuma execução registrada no momento.';
+
+        const subtitle = document.createElement('p');
+        subtitle.className = 'font-body text-body-sm text-light-on-surface-variant';
+        subtitle.textContent = 'Execute um algoritmo nos laboratórios para acompanhar o histórico aqui.';
+
+        box.appendChild(icon);
+        box.appendChild(title);
+        box.appendChild(subtitle);
+        cardsContainer.appendChild(box);
+      }
+
+      function updateManualTests(list) {
+        const cases = [
+          { id: 'fib-10', algo: 'Fibonacci', entrada: 'n = 10', esperado: '55' },
+          { id: 'prime-24', algo: 'Números Primos', entrada: 'n = 24', esperado: 'false' },
+          { id: 'bs-97531', algo: 'Bubble Sort', entrada: '[9, 7, 5, 3, 1]', esperado: '[1, 3, 5, 7, 9]' }
+        ];
+
+        cases.forEach(function (tc) {
+          const obtainedEl = document.querySelector('[data-test-obtained="' + tc.id + '"]');
+          const statusEl = document.querySelector('[data-test-status="' + tc.id + '"]');
+          if (!obtainedEl || !statusEl) return;
+
+          const match = list.find(function (item) {
+            return item && safeText(item.algoritmo) === tc.algo && safeText(item.entrada) === tc.entrada;
+          });
+
+          if (!match) {
+            obtainedEl.textContent = '—';
+            statusEl.textContent = 'A validar';
+            statusEl.className = 'inline-flex items-center rounded-full bg-light-primary-tint text-light-on-primary-tint px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0';
+          } else {
+            const obtained = safeText(match.resultado);
+            obtainedEl.textContent = obtained;
+            if (obtained === tc.esperado) {
+              statusEl.textContent = 'Aprovado';
+              statusEl.className = 'inline-flex items-center rounded-full bg-success-container text-on-success-container px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0';
+            } else {
+              statusEl.textContent = 'Divergente';
+              statusEl.className = 'inline-flex items-center rounded-full bg-light-error-container text-light-on-error-container px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0';
+            }
+          }
+        });
+      }
+
+      function renderHistory() {
+        const list = readHistorySafely();
+        updateManualTests(list);
+
+        if (list.length === 0) {
+          renderEmptyState();
+          return;
+        }
+
+        cardsContainer.innerHTML = '';
+        list.forEach(function (item) {
+          const card = document.createElement('article');
+          card.className = 'rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs min-w-0';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-gutter-sm';
+
+          const algo = document.createElement('span');
+          algo.className = 'font-headline text-title-md text-light-on-surface';
+          algo.textContent = safeText(item.algoritmo);
+
+          const time = document.createElement('span');
+          time.className = 'font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0';
+          time.textContent = safeText(item.horario);
+
+          header.appendChild(algo);
+          header.appendChild(time);
+
+          const inputRow = document.createElement('div');
+          inputRow.className = 'flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-surface-container min-w-0';
+
+          const inputLabel = document.createElement('span');
+          inputLabel.className = 'font-label text-label-sm text-light-on-surface-variant';
+          inputLabel.textContent = 'Entrada';
+
+          const inputVal = document.createElement('span');
+          inputVal.className = 'font-code text-code-md text-light-on-surface-variant break-words tabular-nums';
+          inputVal.textContent = safeText(item.entrada);
+
+          inputRow.appendChild(inputLabel);
+          inputRow.appendChild(inputVal);
+
+          const outRow = document.createElement('div');
+          outRow.className = 'flex flex-col gap-gutter-xs min-w-0';
+
+          const outLabel = document.createElement('span');
+          outLabel.className = 'font-label text-label-sm text-light-on-surface-variant';
+          outLabel.textContent = 'Resultado';
+
+          const outVal = document.createElement('span');
+          outVal.className = 'font-code text-code-md text-light-primary break-words tabular-nums';
+          outVal.textContent = safeText(item.resultado);
+
+          outRow.appendChild(outLabel);
+          outRow.appendChild(outVal);
+
+          card.appendChild(header);
+          card.appendChild(inputRow);
+          card.appendChild(outRow);
+          cardsContainer.appendChild(card);
+        });
+      }
+
+      clearBtn.addEventListener('click', function () {
+        const current = readHistorySafely();
+        if (current.length === 0) {
+          renderEmptyState();
+          return;
+        }
+        const confirmed = window.confirm('Deseja realmente apagar todos os registros do histórico de execuções?');
+        if (!confirmed) return;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          // LocalStorage indisponível
+        }
+        renderHistory();
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === STORAGE_KEY) {
+          renderHistory();
+        }
+      });
+
+      renderHistory();
+    })();
+  </script>
+
+
+</body></html>

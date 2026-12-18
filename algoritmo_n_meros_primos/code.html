@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algoritmo: Números Primos — LabAlgoritmos SENAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'senai-blue': '#004B87',
+        'senai-orange': '#F26522',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#003461',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#004B87',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EAF1FF',
+        'light-on-primary-tint': '#00315C',
+        'light-secondary': '#A63B00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#5A1C00',
+        'light-tertiary': '#572500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-on-surface-variant': '#424750',
+        'light-outline': '#727781',
+        'light-outline-variant': '#C2C6D1',
+        'light-code-surface': '#171C24',
+        'light-on-code-surface': '#ECF1FC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'result-reveal': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'result-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'result-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-result { animation: popIn 300ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Faixa Institucional Superior -->
+    <div class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">SENAI Tocantins — Laboratório de Ensino em Programação</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Educação, Inovação e Tecnologia</span>
+      </div>
+    </div>
+
+    <!-- Cabeçalho Principal e Navegação -->
+    <header class="bg-light-primary-container text-light-on-primary-container border-b border-light-primary">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../pagina-inicial/PaginaInicial.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary-container rounded">
+          <div class="w-10 h-10 rounded bg-senai-orange text-light-on-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-primary-container" data-design-text-token="title-md">LabAlgoritmos SENAI</span>
+            <span class="font-body text-body-sm text-light-primary-tint" data-design-text-token="body-sm">Algoritmos Clássicos Interativos</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-gutter-xs md:gap-gutter-sm">
+          <a href="../pagina-inicial/PaginaInicial.html" class="rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary-container">
+            <span data-design-text-token="label-lg">Início</span>
+          </a>
+          <a href="../fibonacci/Fibonacci.html" class="rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary-container">
+            <span data-design-text-token="label-lg">Fibonacci</span>
+          </a>
+          <a href="../numeros-primos/NumerosPrimos.html" aria-current="page" class="rounded bg-light-surface-container-lowest text-light-primary px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary-container">
+            <span data-design-text-token="label-lg">Números Primos</span>
+          </a>
+          <a href="../bubble-sort/BubbleSort.html" class="rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary-container">
+            <span data-design-text-token="label-lg">Bubble Sort</span>
+          </a>
+          <a href="../historico-sobre/HistoricoESobre.html" class="rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary-container">
+            <span data-design-text-token="label-lg">Histórico &amp; Sobre</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-light-primary-tint text-light-on-primary-tint px-gutter-md py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">Algoritmo 2 • Teoria dos Números</span>
+          </span>
+          <span class="font-code text-code-md text-light-primary" data-design-text-token="code-md">ehPrimo(n)</span>
+        </div>
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-primary" data-design-text-token="display-lg">
+          Verificador de Números Primos
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+          Um número primo é um inteiro maior que 1 que só pode ser dividido exatamente por 1 e por ele mesmo. Testamos os divisores possíveis até a raiz quadrada de n.
+        </p>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Testar algoritmo</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Digite um número inteiro não negativo ou selecione um caso de exemplo.</p>
+            </header>
+
+            <form id="prime-form" class="flex flex-col gap-gutter-md" novalidate>
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Número inteiro n</span>
+                <input id="prime-input" type="text" inputmode="numeric" value="17" placeholder="Ex.: 17" aria-describedby="prime-hint" class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint">
+                <span id="prime-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Aceita números inteiros não negativos de 0 até 100000 (ex.: 2, 17, 24, 97).
+                </span>
+              </label>
+
+              <div id="prime-error" role="alert" hidden class="rounded border border-light-error bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined shrink-0" aria-hidden="true">error</span>
+                <span id="prime-error-text" class="font-body text-body-sm" data-design-text-token="body-sm"></span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Exemplos:</span>
+                <button type="button" data-example="2" class="prime-example rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-primary-tint hover:text-light-on-primary-tint transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">n = 2</button>
+                <button type="button" data-example="17" class="prime-example rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-primary-tint hover:text-light-on-primary-tint transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">n = 17</button>
+                <button type="button" data-example="24" class="prime-example rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-primary-tint hover:text-light-on-primary-tint transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">n = 24</button>
+                <button type="button" data-example="97" class="prime-example rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-primary-tint hover:text-light-on-primary-tint transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">n = 97</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded bg-light-primary-container text-light-on-primary-container px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg">Verificar Primo</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Resultado Animado -->
+            <div id="prime-result-box" class="animate-result rounded-md bg-success-container border border-success p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="prime-result-label" class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Resultado de ehPrimo(17)</span>
+                <span id="prime-result-value" class="font-code text-headline-md text-on-success-container" data-design-text-token="headline-md">true — É número primo</span>
+                <span id="prime-result-reason" class="font-body text-body-sm text-on-success-container" data-design-text-token="body-sm">Nenhum divisor exato encontrado entre 2 e √17 (4).</span>
+              </div>
+              <span id="prime-result-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-success-container border border-success text-on-success-container px-gutter-md py-gutter-xs font-label text-label-sm">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                <span id="prime-result-badge-text" data-design-text-token="label-sm">Nenhum divisor exato</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Passo a Passo Visual: Teste de Divisores -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Passo a Passo Visual — Teste de Divisores</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dividimos n pelos candidatos de 2 até √n para verificar se existe resto zero.</p>
+            </header>
+
+            <ol id="prime-steps" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span class="font-code text-code-md text-light-on-surface" data-design-text-token="code-md">17 ÷ 2 = 8 (resto 1)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Não divide</span>
+              </li>
+              <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span class="font-code text-code-md text-light-on-surface" data-design-text-token="code-md">17 ÷ 3 = 5 (resto 2)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Não divide</span>
+              </li>
+              <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span class="font-code text-code-md text-light-on-surface" data-design-text-token="code-md">17 ÷ 4 = 4 (resto 1)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Não divide</span>
+              </li>
+              <li class="rounded border border-success bg-success-container p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span class="font-code text-code-md text-on-success-container" data-design-text-token="code-md">Fim (√17 ≈ 4,12)</span>
+                <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">É primo!</span>
+              </li>
+            </ol>
+
+            <div class="rounded bg-light-primary-tint border border-light-outline-variant px-gutter-md py-gutter-sm">
+              <p class="font-body text-body-sm text-light-on-primary-tint" data-design-text-token="body-sm">
+                Por que testar só até √n? Se n possuir um divisor maior que √n, ele obrigatoriamente terá outro divisor menor ou igual a √n. Logo, se nenhum divisor aparecer até √n, o número é primo.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Coluna Direita: Código-fonte -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <article class="rounded-lg border border-light-outline-variant bg-light-code-surface text-light-on-code-surface p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-senai-orange" aria-hidden="true">code</span>
+                <h2 class="font-headline text-title-md text-light-on-code-surface" data-design-text-token="title-md">Implementação em JavaScript</h2>
+              </div>
+            </header>
+            <pre class="overflow-x-auto font-code text-code-md leading-relaxed"><code>function ehPrimo(n) {
+  // 0 e 1 não são primos por definição
+  if (n &lt;= 1) return false;
+  // 2 é o único número primo par
+  if (n === 2) return true;
+
+  // Basta testar divisores até a raiz quadrada de n
+  const limite = Math.floor(Math.sqrt(n));
+  for (let d = 2; d &lt;= limite; d++) {
+    // Se o resto for 0, encontramos um divisor
+    if (n % d === 0) {
+      return false;
+    }
+  }
+
+  return true;
+}</code></pre>
+            <p class="font-body text-body-sm text-light-primary-tint" data-design-text-token="body-sm">
+              Testar apenas até √n reduz drasticamente o número de divisões necessárias, tornando o algoritmo eficiente.
+            </p>
+          </article>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Rodapé Institucional -->
+    <footer class="bg-light-primary text-light-on-primary mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">
+          LabAlgoritmos SENAI • Atividade Prática de Algoritmos Clássicos • Palmas - TO
+        </p>
+        <p class="font-body text-body-sm text-light-primary-tint" data-design-text-token="body-sm">
+          HTML5 • Tailwind CSS • JavaScript ES6+ • LocalStorage
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'algoritmos_historico';
+
+      function ehPrimo(n) {
+        if (n <= 1) return false;
+        if (n === 2) return true;
+        const limite = Math.floor(Math.sqrt(n));
+        for (let d = 2; d <= limite; d++) {
+          if (n % d === 0) return false;
+        }
+        return true;
+      }
+
+      function saveHistory(entrada, resultado) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          let list = [];
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) list = parsed;
+          }
+          const hora = new Date().toLocaleTimeString('pt-BR');
+          list.unshift({
+            algoritmo: 'Números Primos',
+            entrada: 'n = ' + entrada,
+            resultado: String(resultado),
+            horario: hora
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+        } catch (e) {
+          // LocalStorage indisponível ou dados corrompidos
+        }
+      }
+
+      const form = document.getElementById('prime-form');
+      const input = document.getElementById('prime-input');
+      const errorBox = document.getElementById('prime-error');
+      const errorText = document.getElementById('prime-error-text');
+      const resultBox = document.getElementById('prime-result-box');
+      const resultLabel = document.getElementById('prime-result-label');
+      const resultValue = document.getElementById('prime-result-value');
+      const resultReason = document.getElementById('prime-result-reason');
+      const resultBadge = document.getElementById('prime-result-badge');
+      const resultBadgeIcon = resultBadge ? resultBadge.querySelector('.material-symbols-outlined') : null;
+      const resultBadgeText = document.getElementById('prime-result-badge-text');
+      const stepsList = document.getElementById('prime-steps');
+
+      function setInputError(message) {
+        errorText.textContent = message;
+        errorBox.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+        input.classList.remove('border-light-outline', 'focus:border-light-primary', 'focus:ring-light-primary-tint');
+        input.classList.add('border-light-error', 'ring-2', 'ring-light-error-container', 'focus:border-light-error', 'focus:ring-light-error-container');
+      }
+
+      function clearInputError() {
+        errorBox.hidden = true;
+        input.removeAttribute('aria-invalid');
+        input.classList.remove('border-light-error', 'ring-2', 'ring-light-error-container', 'focus:border-light-error', 'focus:ring-light-error-container');
+        input.classList.add('border-light-outline', 'focus:border-light-primary', 'focus:ring-light-primary-tint');
+      }
+
+      function executar(valorTexto) {
+        const trimmed = String(valorTexto).trim();
+        if (!trimmed) {
+          setInputError('Campo vazio: informe um número inteiro não negativo entre 0 e 100000.');
+          return;
+        }
+        if (!/^-?\d+$/.test(trimmed)) {
+          setInputError('Entrada inválida: digite apenas números inteiros (sem letras ou decimais).');
+          return;
+        }
+        const n = Number(trimmed);
+        if (n < 0) {
+          setInputError('Valor inválido: números negativos não são aceitos. Informe um inteiro entre 0 e 100000.');
+          return;
+        }
+        if (n > 100000) {
+          setInputError('Limite excedido: informe um número inteiro de no máximo 100000.');
+          return;
+        }
+        clearInputError();
+
+        const primo = ehPrimo(n);
+        let divisorEncontrado = null;
+
+        stepsList.innerHTML = '';
+        if (n <= 1) {
+          stepsList.innerHTML =
+            '<li class="rounded border border-light-primary bg-light-primary-tint p-gutter-sm sm:col-span-2 flex items-center justify-between gap-gutter-sm">' +
+            '<span class="font-code text-code-md text-light-on-primary-tint" data-design-text-token="code-md">n = ' + n + ' (menor que 2)</span>' +
+            '<span class="font-body text-body-sm text-light-on-primary-tint" data-design-text-token="body-sm">Por definição, 0 e 1 não são números primos.</span>' +
+            '</li>';
+        } else {
+          const limite = Math.floor(Math.sqrt(n));
+          for (let d = 2; d <= limite; d++) {
+            const quociente = Math.floor(n / d);
+            const resto = n % d;
+            const li = document.createElement('li');
+            if (resto === 0) {
+              divisorEncontrado = d;
+              li.className = 'rounded border border-light-secondary bg-light-secondary-container p-gutter-sm flex items-center justify-between gap-gutter-sm sm:col-span-2';
+              li.innerHTML =
+                '<span class="font-code text-code-md text-light-on-secondary-container" data-design-text-token="code-md">' + n + ' ÷ ' + d + ' = ' + quociente + ' (resto 0)</span>' +
+                '<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Divisor exato — verificação encerrada</span>';
+              stepsList.appendChild(li);
+              break;
+            } else {
+              li.className = 'rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm';
+              li.innerHTML =
+                '<span class="font-code text-code-md text-light-on-surface" data-design-text-token="code-md">' + n + ' ÷ ' + d + ' = ' + quociente + ' (resto ' + resto + ')</span>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Não divide</span>';
+              stepsList.appendChild(li);
+            }
+          }
+          if (primo) {
+            const endLi = document.createElement('li');
+            endLi.className = 'rounded border border-success bg-success-container p-gutter-sm flex items-center justify-between gap-gutter-sm' + (n === 2 ? ' sm:col-span-2' : '');
+            const endLabel = n === 2 ? '2 é o único primo par — é primo!' : 'Nenhum divisor — é primo!';
+            endLi.innerHTML =
+              '<span class="font-code text-code-md text-on-success-container" data-design-text-token="code-md">Fim (√' + n + ' ≈ ' + Math.sqrt(n).toFixed(2) + ')</span>' +
+              '<span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">' + endLabel + '</span>';
+            stepsList.appendChild(endLi);
+          }
+        }
+
+        resultLabel.textContent = 'Resultado de ehPrimo(' + n + ')';
+        resultValue.textContent = primo ? 'true — É número primo' : 'false — Não é primo';
+
+        if (primo) {
+          resultBox.className = 'rounded-md bg-success-container border border-success p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
+          resultLabel.className = 'font-label text-label-sm text-on-success-container';
+          resultValue.className = 'font-code text-headline-md text-on-success-container';
+          resultReason.className = 'font-body text-body-sm text-on-success-container';
+          resultReason.textContent = n === 2
+            ? '2 é o menor número primo e o único primo par.'
+            : 'Nenhum divisor exato encontrado entre 2 e √' + n + ' (' + Math.floor(Math.sqrt(n)) + ').';
+          if (resultBadge) {
+            resultBadge.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-success-container border border-success text-on-success-container px-gutter-md py-gutter-xs font-label text-label-sm';
+          }
+          if (resultBadgeIcon) resultBadgeIcon.textContent = 'check_circle';
+          if (resultBadgeText) resultBadgeText.textContent = 'Nenhum divisor exato';
+        } else {
+          resultBox.className = 'rounded-md bg-light-primary-tint border border-light-primary p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
+          resultLabel.className = 'font-label text-label-sm text-light-on-primary-tint';
+          resultValue.className = 'font-code text-headline-md text-light-primary';
+          resultReason.className = 'font-body text-body-sm text-light-on-primary-tint';
+          resultReason.textContent = n <= 1
+            ? 'Por definição matemática, ' + n + ' não é classificado como primo.'
+            : 'Divisível por ' + divisorEncontrado + ', portanto possui divisor além de 1 e dele mesmo.';
+          if (resultBadge) {
+            resultBadge.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-primary text-light-primary px-gutter-md py-gutter-xs font-label text-label-sm';
+          }
+          if (resultBadgeIcon) resultBadgeIcon.textContent = 'info';
+          if (resultBadgeText) {
+            resultBadgeText.textContent = n <= 1 ? 'Não primo por definição' : 'Divisível por ' + divisorEncontrado;
+          }
+        }
+
+        void resultBox.offsetWidth;
+        resultBox.classList.add('animate-result');
+
+        saveHistory(n, primo);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        executar(input.value);
+      });
+
+      document.querySelectorAll('.prime-example').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          input.value = btn.getAttribute('data-example');
+          executar(input.value);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
