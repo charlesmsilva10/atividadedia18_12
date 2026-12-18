@@ -1,0 +1,7 @@
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes resultPulse {
+      0% { opacity: 0.72; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-result { animation: resultPulse 220ms ease-out; }

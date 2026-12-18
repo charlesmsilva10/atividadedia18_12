@@ -3,123 +3,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Números Primos (Mobile) — LabAlgoritmos SENAI</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'senai-blue': '#004B87',
-        'senai-orange': '#F26522',
-        'success': '#15803D',
-        'on-success': '#FFFFFF',
-        'success-container': '#DCFCE7',
-        'on-success-container': '#14532D',
-        'warning': '#B45309',
-        'on-warning': '#FFFFFF',
-        'warning-container': '#FEF3C7',
-        'on-warning-container': '#78350F',
-        'light-primary': '#003461',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#004B87',
-        'light-on-primary-container': '#FFFFFF',
-        'light-primary-tint': '#EAF1FF',
-        'light-on-primary-tint': '#00315C',
-        'light-secondary': '#A63B00',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFEDE7',
-        'light-on-secondary-container': '#5A1C00',
-        'light-tertiary': '#572500',
-        'light-on-tertiary': '#FFFFFF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#F7F9FC',
-        'light-on-background': '#191C1E',
-        'light-surface': '#F7F9FC',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F2F4F7',
-        'light-surface-container': '#ECEEF1',
-        'light-surface-container-high': '#E0E3E6',
-        'light-on-surface': '#191C1E',
-        'light-on-surface-variant': '#424750',
-        'light-outline': '#727781',
-        'light-outline-variant': '#C2C6D1',
-        'light-code-surface': '#171C24',
-        'light-on-code-surface': '#ECF1FC',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Red Hat Text"', 'sans-serif'],
-        'headline': ['"Red Hat Text"', 'sans-serif'],
-        'title': ['"Red Hat Text"', 'sans-serif'],
-        'body': ['"Radio Canada Big"', 'sans-serif'],
-        'label': ['"Red Hat Text"', 'sans-serif'],
-        'code': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'code-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'result-reveal': '300ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'result-reveal': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'result-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+  <script src="tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-    [hidden] { display: none !important; }
-    @keyframes resultPulse {
-      0% { opacity: 0.72; transform: translateY(4px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .animate-result { animation: resultPulse 220ms ease-out; }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -132,7 +21,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Cabeçalho Mobile -->
     <header class="bg-light-primary-container text-light-on-primary-container border-b border-light-primary">
       <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
-        <a href="../pagina-inicial-mobile/PaginaInicialMobile.html" class="flex items-center gap-gutter-sm rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary-container">
+        <a href="../p_gina_inicial_mobile/code.html" class="flex items-center gap-gutter-sm rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary-container">
           <div class="w-9 h-9 rounded bg-senai-orange text-light-on-secondary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
           </div>
@@ -146,11 +35,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </button>
       </div>
       <nav id="mobile-nav" hidden aria-label="Navegação principal" class="px-gutter-md pb-gutter-md flex flex-col gap-gutter-xs border-t border-light-primary pt-gutter-sm">
-        <a href="../pagina-inicial-mobile/PaginaInicialMobile.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Início</a>
-        <a href="../fibonacci-mobile/FibonacciMobile.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Fibonacci</a>
-        <a href="../numeros-primos-mobile/NumerosPrimosMobile.html" aria-current="page" class="min-h-[44px] flex items-center rounded bg-light-surface-container-lowest text-light-primary px-gutter-md py-gutter-xs font-label text-label-lg">Números Primos</a>
-        <a href="../bubble-sort-mobile/BubbleSortMobile.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Bubble Sort</a>
-        <a href="../historico-sobre-mobile/HistoricoESobreMobile.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Histórico &amp; Sobre</a>
+        <a href="../p_gina_inicial_mobile/code.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Início</a>
+        <a href="../fibonacci_mobile/code.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Fibonacci</a>
+        <a href="../n_meros_primos_mobile/code.html" aria-current="page" class="min-h-[44px] flex items-center rounded bg-light-surface-container-lowest text-light-primary px-gutter-md py-gutter-xs font-label text-label-lg">Números Primos</a>
+        <a href="../bubble_sort_mobile/code.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Bubble Sort</a>
+        <a href="../hist_rico_sobre_mobile/code.html" class="min-h-[44px] flex items-center rounded text-light-on-primary-container px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary">Histórico &amp; Sobre</a>
       </nav>
     </header>
 
@@ -289,238 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
-  <script>
-    (function () {
-      const btn = document.getElementById('menu-toggle');
-      const menuIcon = document.getElementById('menu-icon');
-      const nav = document.getElementById('mobile-nav');
-
-      function setMenuOpen(open) {
-        nav.hidden = !open;
-        btn.setAttribute('aria-expanded', String(open));
-        btn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
-        if (menuIcon) {
-          menuIcon.textContent = open ? 'close' : 'menu';
-        }
-      }
-
-      btn.addEventListener('click', function () {
-        setMenuOpen(nav.hidden);
-      });
-
-      nav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          setMenuOpen(false);
-        });
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !nav.hidden) {
-          setMenuOpen(false);
-        }
-      });
-
-      const STORAGE_KEY = 'algoritmos_historico';
-
-      function ehPrimo(n) {
-        if (n <= 1) return false;
-        if (n === 2) return true;
-        const limite = Math.floor(Math.sqrt(n));
-        for (let d = 2; d <= limite; d++) {
-          if (n % d === 0) return false;
-        }
-        return true;
-      }
-
-      function saveHistory(entrada, resultado) {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          let list = [];
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) list = parsed;
-          }
-          const hora = new Date().toLocaleTimeString('pt-BR');
-          list.unshift({
-            algoritmo: 'Números Primos',
-            entrada: 'n = ' + entrada,
-            resultado: String(resultado),
-            horario: hora
-          });
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
-        } catch (e) {
-          // LocalStorage indisponível ou dados corrompidos
-        }
-      }
-
-      const form = document.getElementById('prime-form');
-      const input = document.getElementById('prime-input');
-      const errorBox = document.getElementById('prime-error');
-      const errorText = document.getElementById('prime-error-text');
-      const resultBox = document.getElementById('prime-result-box');
-      const resultLabel = document.getElementById('prime-result-label');
-      const resultValue = document.getElementById('prime-result-value');
-      const resultReason = document.getElementById('prime-result-reason');
-      const resultBadge = document.getElementById('prime-result-badge');
-      const resultBadgeIcon = resultBadge ? resultBadge.querySelector('.material-symbols-outlined') : null;
-      const resultBadgeText = document.getElementById('prime-result-badge-text');
-      const stepsList = document.getElementById('prime-steps');
-
-      function setInputError(message) {
-        errorText.textContent = message;
-        errorBox.hidden = false;
-        input.setAttribute('aria-invalid', 'true');
-        input.classList.remove('border-light-outline', 'focus:border-light-primary', 'focus:ring-light-primary-tint');
-        input.classList.add('border-light-error', 'ring-2', 'ring-light-error-container', 'focus:border-light-error', 'focus:ring-light-error-container');
-      }
-
-      function clearInputError() {
-        errorBox.hidden = true;
-        input.removeAttribute('aria-invalid');
-        input.classList.remove('border-light-error', 'ring-2', 'ring-light-error-container', 'focus:border-light-error', 'focus:ring-light-error-container');
-        input.classList.add('border-light-outline', 'focus:border-light-primary', 'focus:ring-light-primary-tint');
-      }
-
-      function executar(valorTexto) {
-        const trimmed = String(valorTexto).trim();
-        if (!trimmed) {
-          setInputError('Campo vazio: informe um número inteiro não negativo entre 0 e 100000.');
-          return;
-        }
-        if (!/^-?\d+$/.test(trimmed)) {
-          setInputError('Entrada inválida: digite apenas números inteiros (sem letras ou decimais).');
-          return;
-        }
-        const n = Number(trimmed);
-        if (n < 0) {
-          setInputError('Valor inválido: números negativos não são aceitos. Informe um inteiro entre 0 e 100000.');
-          return;
-        }
-        if (n > 100000) {
-          setInputError('Limite excedido: informe um número inteiro de no máximo 100000.');
-          return;
-        }
-        clearInputError();
-
-        const primo = ehPrimo(n);
-        let divisorEncontrado = null;
-
-        stepsList.innerHTML = '';
-        if (n <= 1) {
-          stepsList.innerHTML =
-            '<li class="rounded border border-light-primary bg-light-primary-tint p-gutter-sm flex flex-col gap-gutter-xs">' +
-            '<span class="font-code text-code-md text-light-on-primary-tint" data-design-text-token="code-md">n = ' + n + ' (menor que 2)</span>' +
-            '<span class="font-body text-body-sm text-light-on-primary-tint" data-design-text-token="body-sm">Por definição, 0 e 1 não são números primos.</span>' +
-            '</li>';
-        } else {
-          const limite = Math.floor(Math.sqrt(n));
-          for (let d = 2; d <= limite; d++) {
-            const quociente = Math.floor(n / d);
-            const resto = n % d;
-            const li = document.createElement('li');
-            if (resto === 0) {
-              divisorEncontrado = d;
-              li.className = 'rounded border border-light-secondary bg-light-secondary-container p-gutter-sm flex flex-col gap-gutter-xs';
-              li.innerHTML =
-                '<span class="font-code text-code-md text-light-on-secondary-container" data-design-text-token="code-md">' + n + ' ÷ ' + d + ' = ' + quociente + ' (resto 0)</span>' +
-                '<span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Divisor exato — verificação encerrada</span>';
-              stepsList.appendChild(li);
-              break;
-            } else {
-              li.className = 'rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm';
-              li.innerHTML =
-                '<span class="font-code text-code-md text-light-on-surface" data-design-text-token="code-md">' + n + ' ÷ ' + d + ' = ' + quociente + ' (resto ' + resto + ')</span>' +
-                '<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Não divide</span>';
-              stepsList.appendChild(li);
-            }
-          }
-          if (primo) {
-            const endLi = document.createElement('li');
-            endLi.className = 'rounded border border-success bg-success-container p-gutter-sm flex items-center justify-between gap-gutter-sm';
-            const endLabel = n === 2 ? '2 é o único primo par — é primo!' : 'Nenhum divisor — é primo!';
-            endLi.innerHTML =
-              '<span class="font-code text-code-md text-on-success-container" data-design-text-token="code-md">Fim (√' + n + ' ≈ ' + Math.sqrt(n).toFixed(2) + ')</span>' +
-              '<span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">' + endLabel + '</span>';
-            stepsList.appendChild(endLi);
-          }
-        }
-
-        resultLabel.textContent = 'Resultado de ehPrimo(' + n + ')';
-        resultValue.textContent = primo ? 'true — É número primo' : 'false — Não é primo';
-
-        if (primo) {
-          resultBox.className = 'rounded-md bg-success-container border border-success p-gutter-md flex flex-col gap-gutter-sm';
-          resultLabel.className = 'font-label text-label-sm text-on-success-container';
-          resultValue.className = 'font-code text-headline-sm text-on-success-container';
-          resultReason.className = 'font-body text-body-sm text-on-success-container';
-          resultReason.textContent = n === 2
-            ? '2 é o menor número primo e o único primo par.'
-            : 'Nenhum divisor exato encontrado entre 2 e √' + n + ' (' + Math.floor(Math.sqrt(n)) + ').';
-          if (resultBadge) {
-            resultBadge.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-success-container border border-success text-on-success-container px-gutter-md py-gutter-xs font-label text-label-sm';
-          }
-          if (resultBadgeIcon) resultBadgeIcon.textContent = 'check_circle';
-          if (resultBadgeText) resultBadgeText.textContent = 'Nenhum divisor exato';
-        } else {
-          resultBox.className = 'rounded-md bg-light-primary-tint border border-light-primary p-gutter-md flex flex-col gap-gutter-sm';
-          resultLabel.className = 'font-label text-label-sm text-light-on-primary-tint';
-          resultValue.className = 'font-code text-headline-sm text-light-primary';
-          resultReason.className = 'font-body text-body-sm text-light-on-primary-tint';
-          resultReason.textContent = n <= 1
-            ? 'Por definição matemática, ' + n + ' não é classificado como primo.'
-            : 'Divisível por ' + divisorEncontrado + ', portanto possui divisor além de 1 e dele mesmo.';
-          if (resultBadge) {
-            resultBadge.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-primary text-light-primary px-gutter-md py-gutter-xs font-label text-label-sm';
-          }
-          if (resultBadgeIcon) resultBadgeIcon.textContent = 'info';
-          if (resultBadgeText) {
-            resultBadgeText.textContent = n <= 1 ? 'Não primo por definição' : 'Divisível por ' + divisorEncontrado;
-          }
-        }
-
-        void resultBox.offsetWidth;
-        resultBox.classList.add('animate-result');
-
-        saveHistory(n, primo);
-      }
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        executar(input.value);
-      });
-
-      document.querySelectorAll('.prime-example').forEach(function (exBtn) {
-        exBtn.addEventListener('click', function () {
-          input.value = exBtn.getAttribute('data-example');
-          executar(input.value);
-        });
-      });
-
-      const copyBtn = document.getElementById('copy-prime-code');
-      const copyIcon = document.getElementById('copy-prime-icon');
-      const copyLabel = document.getElementById('copy-prime-label');
-      const codeBlock = document.getElementById('prime-code-block');
-
-      if (copyBtn && codeBlock) {
-        copyBtn.addEventListener('click', function () {
-          const text = codeBlock.textContent || '';
-          const showCopied = function () {
-            if (copyIcon) copyIcon.textContent = 'check';
-            if (copyLabel) copyLabel.textContent = 'Copiado!';
-            setTimeout(function () {
-              if (copyIcon) copyIcon.textContent = 'content_copy';
-              if (copyLabel) copyLabel.textContent = 'Copiar';
-            }, 1800);
-          };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(showCopied).catch(showCopied);
-          } else {
-            showCopied();
-          }
-        });
-      }
-    })();
-  </script>
+  <script src="script.js"></script>
 
 
 </body></html>
